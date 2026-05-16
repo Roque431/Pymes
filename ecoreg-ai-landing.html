@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EcoReg-AI — Cumplimiento Ambiental Inteligente para PYMES</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --verde: #1D9E75;
+    --verde-claro: #5DCAA5;
+    --verde-oscuro: #085041;
+    --verde-palido: #E1F5EE;
+    --tierra: #BA7517;
+    --tierra-claro: #FAEEDA;
+    --gris-texto: #2C2C2A;
+    --gris-medio: #5F5E5A;
+    --gris-palido: #F1EFE8;
+    --blanco: #ffffff;
+    --accent: #0F6E56;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--gris-texto);
+    background: var(--blanco);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid #e0ede8;
+  }
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 1.4rem;
+    color: var(--verde-oscuro);
+    letter-spacing: -0.5px;
+  }
+  .nav-logo span { color: var(--verde); }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    text-decoration: none; color: var(--gris-medio);
+    font-size: 0.9rem; font-weight: 500;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--verde); }
+  .nav-cta {
+    background: var(--verde); color: white;
+    padding: 0.6rem 1.4rem; border-radius: 40px;
+    font-size: 0.88rem; font-weight: 500;
+    text-decoration: none; transition: background 0.2s;
+  }
+  .nav-cta:hover { background: var(--verde-oscuro); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center; gap: 4rem;
+    padding: 8rem 4rem 5rem;
+    position: relative;
+    background: linear-gradient(135deg, var(--blanco) 60%, var(--verde-palido) 100%);
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -80px; right: -80px;
+    width: 600px; height: 600px; border-radius: 50%;
+    background: radial-gradient(circle, #9FE1CB44 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--verde-palido); color: var(--accent);
+    border: 1px solid #9FE1CB; border-radius: 40px;
+    padding: 0.4rem 1rem; font-size: 0.82rem; font-weight: 500;
+    margin-bottom: 1.5rem;
+  }
+  .hero-tag::before { content: '●'; font-size: 0.6rem; color: var(--verde); }
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.4rem, 4vw, 3.6rem);
+    font-weight: 800; line-height: 1.1;
+    color: var(--verde-oscuro); margin-bottom: 1.5rem;
+    letter-spacing: -1px;
+  }
+  .hero h1 em { font-style: normal; color: var(--verde); }
+  .hero p {
+    font-size: 1.05rem; line-height: 1.75;
+    color: var(--gris-medio); max-width: 520px; margin-bottom: 2.5rem;
+  }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--verde); color: white;
+    padding: 0.85rem 2rem; border-radius: 40px;
+    font-weight: 500; font-size: 0.95rem;
+    text-decoration: none; transition: all 0.2s;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-primary:hover { background: var(--verde-oscuro); transform: translateY(-2px); }
+  .btn-secondary {
+    border: 1.5px solid var(--verde); color: var(--verde);
+    padding: 0.85rem 2rem; border-radius: 40px;
+    font-weight: 500; font-size: 0.95rem;
+    text-decoration: none; transition: all 0.2s;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-secondary:hover { background: var(--verde-palido); }
+
+  /* HERO VISUAL */
+  .hero-visual {
+    position: relative; display: flex; justify-content: center; align-items: center;
+  }
+  .mockup-card {
+    background: white; border-radius: 20px;
+    border: 1px solid #d2ede5;
+    box-shadow: 0 30px 80px rgba(15,110,86,0.12);
+    padding: 1.8rem; width: 340px;
+    position: relative; z-index: 2;
+  }
+  .mockup-header {
+    display: flex; align-items: center; gap: 10px; margin-bottom: 1.4rem;
+  }
+  .mockup-avatar {
+    width: 42px; height: 42px; border-radius: 50%;
+    background: var(--verde-palido);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 0.9rem; color: var(--verde);
+  }
+  .mockup-meta p { font-size: 0.85rem; font-weight: 600; color: var(--gris-texto); }
+  .mockup-meta span { font-size: 0.75rem; color: var(--gris-medio); }
+  .chat-bubble {
+    background: var(--gris-palido); border-radius: 12px 12px 12px 3px;
+    padding: 0.75rem 1rem; font-size: 0.82rem; color: var(--gris-texto);
+    margin-bottom: 0.75rem; line-height: 1.5;
+  }
+  .chat-bubble.ai {
+    background: var(--verde-palido); border-radius: 12px 12px 3px 12px;
+    color: var(--verde-oscuro); border: 1px solid #9FE1CB;
+  }
+  .compliance-bar { margin-top: 1.2rem; }
+  .compliance-label {
+    display: flex; justify-content: space-between;
+    font-size: 0.75rem; color: var(--gris-medio); margin-bottom: 5px;
+  }
+  .bar-track {
+    height: 7px; background: var(--gris-palido);
+    border-radius: 10px; overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%; background: var(--verde);
+    border-radius: 10px; transition: width 1s;
+  }
+  .floating-badge {
+    position: absolute;
+    background: white; border: 1px solid #d2ede5;
+    border-radius: 12px; padding: 0.6rem 1rem;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+    font-size: 0.78rem; font-weight: 500;
+  }
+  .fb-1 { top: -20px; right: -30px; color: var(--tierra); }
+  .fb-2 { bottom: 20px; left: -40px; color: var(--verde); }
+  .fb-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; }
+  .fb-dot.amber { background: var(--tierra); }
+  .fb-dot.green { background: var(--verde); }
+
+  /* STATS */
+  .stats-strip {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 1px; background: #e8f2ed;
+    border-top: 1px solid #e8f2ed; border-bottom: 1px solid #e8f2ed;
+  }
+  .stat-box {
+    background: var(--blanco); padding: 2.5rem 2rem;
+    text-align: center;
+  }
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 2.8rem; font-weight: 800;
+    color: var(--verde); display: block; line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+  .stat-label { font-size: 0.85rem; color: var(--gris-medio); }
+
+  /* PROBLEMA */
+  .section { padding: 6rem 4rem; }
+  .section-tag {
+    font-size: 0.78rem; font-weight: 600; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--verde);
+    margin-bottom: 1rem; display: block;
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    font-weight: 800; line-height: 1.2;
+    color: var(--verde-oscuro); margin-bottom: 1rem;
+    letter-spacing: -0.5px;
+  }
+  .section-desc {
+    font-size: 1rem; line-height: 1.8; color: var(--gris-medio);
+    max-width: 560px;
+  }
+
+  .problema-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 5rem; align-items: center;
+  }
+  .pain-list { list-style: none; margin-top: 2rem; display: flex; flex-direction: column; gap: 1rem; }
+  .pain-item {
+    display: flex; gap: 1rem; align-items: flex-start;
+    padding: 1.2rem; border-radius: 12px;
+    background: var(--gris-palido);
+    border-left: 3px solid #D3D1C7;
+    transition: border-color 0.2s;
+  }
+  .pain-item:hover { border-color: var(--tierra); }
+  .pain-icon {
+    width: 36px; height: 36px; min-width: 36px;
+    border-radius: 8px; background: var(--tierra-claro);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+  }
+  .pain-text strong { font-size: 0.9rem; color: var(--gris-texto); display: block; margin-bottom: 3px; }
+  .pain-text span { font-size: 0.82rem; color: var(--gris-medio); line-height: 1.5; }
+
+  .solution-visual {
+    background: var(--verde-palido); border-radius: 20px;
+    padding: 2.5rem; position: relative;
+  }
+  .arch-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem; font-weight: 700;
+    color: var(--verde-oscuro); margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .arch-layers { display: flex; flex-direction: column; gap: 0.75rem; }
+  .arch-layer {
+    background: white; border-radius: 10px;
+    border: 1px solid #9FE1CB;
+    padding: 0.9rem 1.2rem;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .layer-icon {
+    width: 32px; height: 32px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+  }
+  .arch-layer p { font-size: 0.83rem; font-weight: 600; color: var(--verde-oscuro); margin-bottom: 2px; }
+  .arch-layer span { font-size: 0.75rem; color: var(--gris-medio); }
+
+  /* FUNCIONALIDADES */
+  .funcionalidades { background: var(--gris-palido); }
+  .func-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem; margin-top: 3rem;
+  }
+  .func-card {
+    background: white; border-radius: 16px;
+    padding: 1.8rem; border: 1px solid #e0e0db;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .func-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(15,110,86,0.1); }
+  .func-badge {
+    font-size: 0.7rem; font-weight: 600; letter-spacing: 1px;
+    text-transform: uppercase; padding: 3px 10px; border-radius: 20px;
+    margin-bottom: 1rem; display: inline-block;
+  }
+  .badge-mobile { background: #E1F5EE; color: var(--accent); }
+  .badge-web { background: var(--tierra-claro); color: var(--tierra); }
+  .func-emoji { font-size: 2rem; margin-bottom: 1rem; display: block; }
+  .func-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.05rem; font-weight: 700;
+    color: var(--verde-oscuro); margin-bottom: 0.5rem;
+  }
+  .func-card p { font-size: 0.85rem; color: var(--gris-medio); line-height: 1.6; }
+
+  /* TECNOLOGÍAS */
+  .tec-section { padding: 6rem 4rem; }
+  .tec-header { text-align: center; margin-bottom: 4rem; }
+  .tec-header .section-desc { margin: 0 auto; }
+  .tec-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+  }
+  .tec-pill {
+    display: flex; align-items: center; gap: 10px;
+    background: white; border: 1px solid #e0ede8;
+    border-radius: 12px; padding: 1rem 1.2rem;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .tec-pill:hover { border-color: var(--verde); background: var(--verde-palido); }
+  .tec-icon {
+    width: 36px; height: 36px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem; flex-shrink: 0;
+  }
+  .tec-pill strong { font-size: 0.85rem; color: var(--verde-oscuro); display: block; }
+  .tec-pill small { font-size: 0.75rem; color: var(--gris-medio); }
+
+  /* USUARIOS */
+  .usuarios-section { background: var(--verde-oscuro); padding: 6rem 4rem; }
+  .usuarios-section .section-tag { color: var(--verde-claro); }
+  .usuarios-section .section-title { color: white; }
+  .usuarios-section .section-desc { color: #9FE1CB; }
+  .user-cards {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem; margin-top: 3rem;
+  }
+  .user-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(159,225,203,0.25);
+    border-radius: 16px; padding: 2rem;
+    transition: background 0.2s;
+  }
+  .user-card:hover { background: rgba(255,255,255,0.09); }
+  .user-number {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.75rem; font-weight: 700;
+    letter-spacing: 2px; color: var(--verde-claro);
+    margin-bottom: 1rem; display: block;
+  }
+  .user-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.1rem; font-weight: 700; color: white;
+    margin-bottom: 0.75rem;
+  }
+  .user-card p { font-size: 0.85rem; color: #9FE1CB; line-height: 1.7; }
+  .user-features { list-style: none; margin-top: 1rem; display: flex; flex-direction: column; gap: 0.4rem; }
+  .user-features li {
+    font-size: 0.8rem; color: rgba(255,255,255,0.7);
+    display: flex; align-items: center; gap: 6px;
+  }
+  .user-features li::before { content: '✓'; color: var(--verde-claro); font-weight: 700; }
+
+  /* CTA FINAL */
+  .cta-section {
+    padding: 7rem 4rem; text-align: center;
+    background: linear-gradient(180deg, var(--verde-palido) 0%, white 100%);
+  }
+  .cta-section .section-title { margin: 0 auto 1rem; }
+  .cta-section .section-desc { margin: 0 auto 2.5rem; }
+  .cta-btns { display: flex; gap: 1rem; justify-content: center; }
+
+  /* EQUIPO */
+  .equipo-section { padding: 5rem 4rem; background: var(--gris-palido); }
+  .equipo-card {
+    background: white; border-radius: 16px;
+    border: 1px solid #e0e0db;
+    padding: 2rem; max-width: 400px; margin: 2rem auto 0;
+    text-align: center;
+  }
+  .equipo-avatar {
+    width: 72px; height: 72px; border-radius: 50%;
+    background: var(--verde-palido); border: 2px solid #9FE1CB;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Syne', sans-serif; font-weight: 800;
+    font-size: 1.4rem; color: var(--verde); margin: 0 auto 1rem;
+  }
+  .equipo-card h3 { font-family: 'Syne', sans-serif; font-size: 1.1rem; color: var(--verde-oscuro); margin-bottom: 3px; }
+  .equipo-card p { font-size: 0.85rem; color: var(--gris-medio); }
+  .matricula { font-size: 0.75rem; color: #B4B2A9; margin-top: 5px; }
+
+  /* FOOTER */
+  footer {
+    background: var(--verde-oscuro); color: rgba(255,255,255,0.6);
+    text-align: center; padding: 2rem 4rem;
+    font-size: 0.8rem;
+  }
+  footer strong { color: white; }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; padding: 7rem 1.5rem 3rem; gap: 3rem; }
+    .hero-visual { display: none; }
+    .stats-strip { grid-template-columns: 1fr 1fr; }
+    .section, .tec-section { padding: 4rem 1.5rem; }
+    .problema-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .func-grid { grid-template-columns: 1fr; }
+    .user-cards { grid-template-columns: 1fr; }
+    .usuarios-section { padding: 4rem 1.5rem; }
+    .cta-section { padding: 4rem 1.5rem; }
+    .cta-btns { flex-direction: column; align-items: center; }
+    .equipo-section { padding: 4rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Eco<span>Reg</span>-AI</div>
+  <ul class="nav-links">
+    <li><a href="#problema">Problema</a></li>
+    <li><a href="#funcionalidades">Funcionalidades</a></li>
+    <li><a href="#tecnologia">Tecnología</a></li>
+    <li><a href="#usuarios">Usuarios</a></li>
+  </ul>
+  <a href="#cta" class="nav-cta">Conocer más →</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-tag">Inteligencia Artificial Local · NLP · Forecasting</div>
+    <h1>Cumplimiento ambiental <em>sin complicaciones</em> para tu PYME</h1>
+    <p>EcoReg-AI traduce las normas ambientales mexicanas (NOM) en guías de acción sencillas, usando inteligencia artificial que corre directamente en tu servidor — sin depender de APIs externas.</p>
+    <div class="hero-btns">
+      <a href="#funcionalidades" class="btn-primary">Ver funcionalidades →</a>
+      <a href="#problema" class="btn-secondary">Ver el problema →</a>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="floating-badge fb-1">
+      <span class="fb-dot amber"></span>Alerta normativa detectada
+    </div>
+    <div class="mockup-card">
+      <div class="mockup-header">
+        <div class="mockup-avatar">MP</div>
+        <div class="mockup-meta">
+          <p>Mi Taller Mecánico</p>
+          <span>Tuxtla Gutiérrez, Chis.</span>
+        </div>
+      </div>
+      <div class="chat-bubble">¿Cómo debo desechar los aceites usados de mi taller?</div>
+      <div class="chat-bubble ai">Según la NOM-052-SEMARNAT, los aceites lubricantes usados son residuos peligrosos. Debes almacenarlos en contenedores herméticos y contactar a un gestor autorizado. Aquí tienes tu plan de acción en 3 pasos... ✅</div>
+      <div class="compliance-bar">
+        <div class="compliance-label"><span>Cumplimiento normativo</span><span>78%</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:78%"></div></div>
+      </div>
+    </div>
+    <div class="floating-badge fb-2">
+      <span class="fb-dot green"></span>3 recolectores cercanos disponibles
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-strip">
+  <div class="stat-box">
+    <span class="stat-num">4M+</span>
+    <span class="stat-label">PYMES en México sin asesoría ambiental</span>
+  </div>
+  <div class="stat-box">
+    <span class="stat-num">0</span>
+    <span class="stat-label">Dependencia de APIs comerciales externas</span>
+  </div>
+  <div class="stat-box">
+    <span class="stat-num">3</span>
+    <span class="stat-label">Tipos de usuario integrados en la plataforma</span>
+  </div>
+  <div class="stat-box">
+    <span class="stat-num">100%</span>
+    <span class="stat-label">Datos procesados en servidor local propio</span>
+  </div>
+</div>
+
+<!-- PROBLEMA -->
+<section class="section" id="problema">
+  <div class="problema-grid">
+    <div>
+      <span class="section-tag">El problema</span>
+      <h2 class="section-title">Las leyes ambientales son un laberinto legal</h2>
+      <p class="section-desc">Las PYMES generan una parte masiva de los residuos urbanos, pero operan en ilegalidad ambiental no por negligencia, sino por falta de acceso a información comprensible.</p>
+      <ul class="pain-list">
+        <li class="pain-item">
+          <div class="pain-icon">📋</div>
+          <div class="pain-text">
+            <strong>Lenguaje técnico-legal inaccesible</strong>
+            <span>Las NOMs están redactadas para especialistas, no para microempresarios.</span>
+          </div>
+        </li>
+        <li class="pain-item">
+          <div class="pain-icon">💸</div>
+          <div class="pain-text">
+            <strong>Multas severas por incumplimiento</strong>
+            <span>Sin capital para consultores ambientales, las PYMES enfrentan sanciones graves.</span>
+          </div>
+        </li>
+        <li class="pain-item">
+          <div class="pain-icon">🗑️</div>
+          <div class="pain-text">
+            <strong>Residuos peligrosos mal gestionados</strong>
+            <span>Químicos, aceites y materiales especiales terminan en vertederos incorrectos.</span>
+          </div>
+        </li>
+        <li class="pain-item">
+          <div class="pain-icon">🚫</div>
+          <div class="pain-text">
+            <strong>Sin herramientas de software accesibles</strong>
+            <span>No existen plataformas que traduzcan leyes en acciones operativas sencillas.</span>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="solution-visual">
+      <div class="arch-title">🧠 Arquitectura de solución</div>
+      <div class="arch-layers">
+        <div class="arch-layer">
+          <div class="layer-icon" style="background:#E1F5EE">📱</div>
+          <div>
+            <p>App Móvil Flutter</p>
+            <span>Interfaz para dueños de PYMES</span>
+          </div>
+        </div>
+        <div class="arch-layer">
+          <div class="layer-icon" style="background:#E1F5EE">🌐</div>
+          <div>
+            <p>Panel Web React.js</p>
+            <span>Dashboard multi-rol para inspectores y gestores</span>
+          </div>
+        </div>
+        <div class="arch-layer">
+          <div class="layer-icon" style="background:#E1F5EE">⚙️</div>
+          <div>
+            <p>Backend FastAPI (Microservicios)</p>
+            <span>Auth · NLP · ML-Predictive</span>
+          </div>
+        </div>
+        <div class="arch-layer">
+          <div class="layer-icon" style="background:#E1F5EE">🤖</div>
+          <div>
+            <p>LLM Local (Llama-3 / Mistral-7B)</p>
+            <span>Motor prescriptivo sin API externas</span>
+          </div>
+        </div>
+        <div class="arch-layer">
+          <div class="layer-icon" style="background:#E1F5EE">🔍</div>
+          <div>
+            <p>NLP + ChromaDB / FAISS</p>
+            <span>Búsqueda semántica sobre leyes ambientales</span>
+          </div>
+        </div>
+        <div class="arch-layer">
+          <div class="layer-icon" style="background:#FAEEDA">📈</div>
+          <div>
+            <p>Forecasting (Prophet / ARIMA)</p>
+            <span>Predicción de inspecciones por geolocalización</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FUNCIONALIDADES -->
+<section class="section funcionalidades" id="funcionalidades">
+  <span class="section-tag">Funcionalidades</span>
+  <h2 class="section-title">Todo lo que necesita tu empresa para cumplir</h2>
+  <p class="section-desc">Una plataforma integral diseñada para tres perfiles distintos con necesidades específicas.</p>
+  <div class="func-grid">
+    <div class="func-card">
+      <span class="func-badge badge-mobile">App Móvil</span>
+      <span class="func-emoji">💬</span>
+      <h3>Asistente Conversacional RAG</h3>
+      <p>Describe tus procesos en lenguaje natural y recibe guías paso a paso de manejo de residuos basadas en las NOMs aplicables.</p>
+    </div>
+    <div class="func-card">
+      <span class="func-badge badge-mobile">App Móvil</span>
+      <span class="func-emoji">✅</span>
+      <h3>Checklist de Cumplimiento</h3>
+      <p>Panel de estatus normativo automatizado que te muestra exactamente qué obligaciones tienes cubiertas y cuáles pendientes.</p>
+    </div>
+    <div class="func-card">
+      <span class="func-badge badge-mobile">App Móvil</span>
+      <span class="func-emoji">🔔</span>
+      <h3>Alertas Predictivas</h3>
+      <p>Sistema de Forecasting que anticipa tendencias de auditorías gubernamentales según la ubicación de tu empresa.</p>
+    </div>
+    <div class="func-card">
+      <span class="func-badge badge-web">Panel Web</span>
+      <span class="func-emoji">📚</span>
+      <h3>Administración de Conocimiento</h3>
+      <p>Inspectores cargan y fragmentan vectorialmente nuevas leyes, gacetas y NOMs para mantener el sistema actualizado.</p>
+    </div>
+    <div class="func-card">
+      <span class="func-badge badge-web">Panel Web</span>
+      <span class="func-emoji">🗺️</span>
+      <h3>Mapa de Calor de Residuos</h3>
+      <p>Clustering geográfico que agrupa comercios con residuos listos para recolección, optimizando las rutas logísticas.</p>
+    </div>
+    <div class="func-card">
+      <span class="func-badge badge-web">Panel Web</span>
+      <span class="func-emoji">📄</span>
+      <h3>Manifiestos Digitales</h3>
+      <p>Emisión y validación de manifiestos de recolección para comprobar el destino final correcto de cada residuo.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TECNOLOGÍA -->
+<section class="tec-section" id="tecnologia">
+  <div class="tec-header">
+    <span class="section-tag">Stack tecnológico</span>
+    <h2 class="section-title">Tecnología de vanguardia, 100% local</h2>
+    <p class="section-desc">Sin dependencia de servicios externos pagados. Todo corre en infraestructura propia.</p>
+  </div>
+  <div class="tec-grid">
+    <div class="tec-pill">
+      <div class="tec-icon" style="background:#E1F5EE">📱</div>
+      <div><strong>Flutter (Dart)</strong><small>Frontend móvil</small></div>
+    </div>
+    <div class="tec-pill">
+      <div class="tec-icon" style="background:#E1F5EE">⚛️</div>
+      <div><strong>React.js</strong><small>Frontend web</small></div>
+    </div>
+    <div class="tec-pill">
+      <div class="tec-icon" style="background:#E1F5EE">🐍</div>
+      <div><strong>Python + FastAPI</strong><small>Backend microservicios</small></div>
+    </div>
+    <div class="tec-pill">
+      <div class="tec-icon" style="background:#FAEEDA">🤖</div>
+      <div><strong>Llama-3 / Mistral-7B</strong><small>LLM local (Ollama)</small></div>
+    </div>
+    <div class="tec-pill">
+      <div class="tec-icon" style="background:#E1F5EE">🔍</div>
+      <div><strong>SentenceTransformers</strong><small>Embeddings semánticos</small></div>
+    </div>
+    <div class="tec-pill">
+      <div class="tec-icon" style="background:#E1F5EE">🗄️</div>
+      <div><strong>ChromaDB / FAISS</strong><small>Base de datos vectorial</small></div>
+    </div>
+    <div class="tec-pill">
+      <div class="tec-icon" style="background:#FAEEDA">📈</div>
+      <div><strong>Prophet / ARIMA</strong><small>Forecasting temporal</small></div>
+    </div>
+    <div class="tec-pill">
+      <div class="tec-icon" style="background:#E1F5EE">🐘</div>
+      <div><strong>PostgreSQL + PostGIS</strong><small>Mapeo de rutas</small></div>
+    </div>
+    <div class="tec-pill">
+      <div class="tec-icon" style="background:#E1F5EE">🍃</div>
+      <div><strong>MongoDB</strong><small>Bitácoras en texto libre</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- USUARIOS -->
+<section class="usuarios-section" id="usuarios">
+  <span class="section-tag">Usuarios finales</span>
+  <h2 class="section-title">Diseñado para tres perfiles clave</h2>
+  <p class="section-desc">Cada rol tiene su propio espacio y herramientas adaptadas a sus necesidades específicas.</p>
+  <div class="user-cards">
+    <div class="user-card">
+      <span class="user-number">01 — APP MÓVIL</span>
+      <h3>Dueño de PYME</h3>
+      <p>Microempresario que necesita saber qué leyes le aplican y cómo manejar sus residuos sin gastar en asesoría externa.</p>
+      <ul class="user-features">
+        <li>Registro de insumos y procesos</li>
+        <li>Chatbot RAG en lenguaje natural</li>
+        <li>Alertas de inspecciones</li>
+        <li>Checklist de cumplimiento</li>
+      </ul>
+    </div>
+    <div class="user-card">
+      <span class="user-number">02 — PANEL WEB</span>
+      <h3>Inspector / Consultor Ambiental</h3>
+      <p>Experto que valida respuestas automáticas de IA, carga nuevas gacetas y supervisa el cumplimiento real de los comercios.</p>
+      <ul class="user-features">
+        <li>Carga vectorial de leyes y NOMs</li>
+        <li>Auditoría de desviaciones de IA</li>
+        <li>Estadísticas por zona geográfica</li>
+        <li>Corrección semántica del sistema</li>
+      </ul>
+    </div>
+    <div class="user-card">
+      <span class="user-number">03 — WEB / MÓVIL</span>
+      <h3>Gestor de Residuos Autorizado</h3>
+      <p>Empresa recolectora que localiza PYMES con materiales listos para recolectar, reduciendo costos logísticos de traslado.</p>
+      <ul class="user-features">
+        <li>Mapa de calor de residuos</li>
+        <li>Cotizaciones y rutas optimizadas</li>
+        <li>Manifiestos digitales de recolección</li>
+        <li>Clustering geográfico de comercios</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="cta">
+  <span class="section-tag">Proyecto de investigación</span>
+  <h2 class="section-title" style="max-width:600px; margin:0 auto 1rem;">Empoderar a las PYMES, proteger el ecosistema</h2>
+  <p class="section-desc">EcoReg-AI nace de la convicción de que la sustentabilidad no debe ser un privilegio de grandes empresas. La inteligencia artificial puede democratizar el cumplimiento ambiental.</p>
+  <div class="cta-btns">
+    <a href="#funcionalidades" class="btn-primary">Explorar funcionalidades →</a>
+    <a href="#tecnologia" class="btn-secondary">Ver arquitectura técnica</a>
+  </div>
+</section>
+
+
+<!-- FOOTER -->
+<footer>
+  <strong>EcoReg-AI</strong> — Sistema Inteligente de Cumplimiento Normativo para PYMES · Categoría: Ciencias Naturales
+  <br><br>
+  Propuesta de proyecto académico. Desarrollado con tecnologías de código abierto.
+</footer>
+
+</body>
+</html>
